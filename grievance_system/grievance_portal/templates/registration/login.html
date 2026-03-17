@@ -1,0 +1,51 @@
+{% extends 'grievance_portal/base.html' %}
+{% block title %}Login - SmartGriev{% endblock %}
+{% block content %}
+<div style="min-height:calc(100vh - 70px);display:flex;align-items:center;background:linear-gradient(135deg,#f0f4f8,#e8f0fe);">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-5 col-lg-4">
+                <div class="text-center mb-4">
+                    <div class="mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle" style="width:70px;height:70px;background:linear-gradient(135deg,#1a3a6b,#2a5298);font-size:1.8rem;">
+                        <i class="bi bi-shield-lock-fill text-white"></i>
+                    </div>
+                    <h3 class="fw-800" style="color:#1a3a6b;">Welcome Back</h3>
+                    <p class="text-muted small">Sign in to your SmartGriev account</p>
+                </div>
+                <div class="form-card">
+                    <form method="post">
+                        {% csrf_token %}
+                        {% if form.non_field_errors %}
+                        <div class="alert alert-danger py-2"><i class="bi bi-exclamation-circle me-2"></i>{{ form.non_field_errors.0 }}</div>
+                        {% endif %}
+                        <div class="mb-3">
+                            <label class="form-label">Username</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0"><i class="bi bi-person text-muted"></i></span>
+                                <input type="text" name="username" class="form-control border-start-0 ps-0" placeholder="Enter username" required>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0"><i class="bi bi-lock text-muted"></i></span>
+                                <input type="password" name="password" class="form-control border-start-0 ps-0" placeholder="Enter password" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">
+                            <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+                        </button>
+                    </form>
+                    <hr class="my-3">
+                    <p class="text-center text-muted small mb-0">
+                        Don't have an account? <a href="{% url 'register' %}" class="fw-bold text-decoration-none" style="color:#1a3a6b;">Register here</a>
+                    </p>
+                </div>
+                <p class="text-center text-muted small mt-3">
+                    <i class="bi bi-info-circle me-1"></i>Demo: citizen/citizen123 | admin/admin123
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
